@@ -1,5 +1,6 @@
-import { use } from "react";
+import { Suspense, useState } from "react";
 import Product from "./Product";
+import { ErrorBoundary } from "react-error-boundary";
 
 const fetchProducts = async () => {
   const resp = await fetch("https://dummyjson.com/products");
@@ -29,4 +30,13 @@ const ProductList19 = () => {
     </section>
   );
 };
-export default ProductList19;
+const LoadProductList=()=>{
+  return (
+    <ErrorBoundary fallback={<h3>Something went wrong</h3>}>
+      <Suspense fallback={<h2>Loading products ...</h2>}>
+        <ProductList19 />
+      </Suspense>
+    </ErrorBoundary>
+  )
+}
+export default LoadProductList;
